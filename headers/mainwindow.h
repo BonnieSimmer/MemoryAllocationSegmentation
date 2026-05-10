@@ -56,7 +56,7 @@ private slots:
     void on_btnAllocate_clicked();
     void on_btnDeallocate_clicked();
     void on_comboViewSegmentTable_currentTextChanged(const QString &processName);
-    void on_listCurrentSegments_itemDoubleClicked(QListWidgetItem *item);
+    void on_listCurrentSegments_itemDoubleClicked(const QListWidgetItem *item);
 
 private:
     Ui::MainWindow *ui;
@@ -68,7 +68,7 @@ private:
     QList<AllocatedBlock> allocatedBlocks;
     QMap<QString, Process> allocatedProcesses;
 
-    // Draft state for the process currently being built in the UI
+    // for the process currently being built in the UI
     Process currentDraftProcess;
 
     // Core Logic

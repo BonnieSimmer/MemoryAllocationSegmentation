@@ -10,6 +10,8 @@
 #include <QPen>
 #include <algorithm>
 
+using namespace std;
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow), totalMemorySize(1000) {
     ui->setupUi(this);
@@ -38,13 +40,32 @@ void MainWindow::on_btnSetMemory_clicked() {
     QMessageBox::information(this, "Success", "Memory initialized to " + QString::number(totalMemorySize));
 }
 
-void MainWindow::on_btnAddHole_clicked() {
+void MainWindow::on_btnAddHole_clicked()
+{
     int start = ui->spinHoleStart->value();
     int size = ui->spinHoleSize->value();
+    int end = start + size;
 
-    if (start + size > totalMemorySize) {
+    if (end > totalMemorySize) {
         QMessageBox::warning(this, "Error", "Hole exceeds total memory size.");
         return;
+    }
+
+    for (const Hole &h : freeHoles) {
+        int hEnd = h.startAddress + h.size;
+        
+        if (max(start, h.startAddress) < min(end, hEnd)) {
+            QMessageBox::warning(this, "Error", "This hole overlaps with an existing free hole.");
+            return;
+        }
+    }
+    for (const AllocatedBlock &b : allocatedBlocks) {
+        int bEnd = b.startAddress + b.size;
+        
+        if (max(start, b.startAddress) < min(end, bEnd)) {
+            QMessageBox::warning(this, "Error", "This hole overlaps with an already allocated segment.");
+            return;
+        }
     }
 
     freeHoles.append({start, size});
@@ -185,7 +206,7 @@ void MainWindow::mergeHoles() {
     if (freeHoles.isEmpty()) return;
 
     // sort holes by starting address
-    std::ranges::sort(freeHoles, [](const Hole& a, const Hole& b) {
+    ranges::sort(freeHoles, [](const Hole& a, const Hole& b) {
         return a.startAddress < b.startAddress;
     });
 
@@ -272,7 +293,7 @@ void MainWindow::drawMemoryLayout() {
     }
 }
 
-void MainWindow::on_listCurrentSegments_itemDoubleClicked(QListWidgetItem *item) {
+void MainWindow::on_listCurrentSegments_itemDoubleClicked(const QListWidgetItem *item) {
     int row = ui->listCurrentSegments->row(item);
     currentDraftProcess.segments.removeAt(row);
     delete ui->listCurrentSegments->takeItem(row);

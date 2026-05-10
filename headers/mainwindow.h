@@ -56,13 +56,13 @@ private slots:
     void on_btnAllocate_clicked();
     void on_btnDeallocate_clicked();
     void on_comboViewSegmentTable_currentTextChanged(const QString &processName);
-    void on_listCurrentSegments_itemDoubleClicked(const QListWidgetItem *item);
+    void on_listCurrentSegments_itemDoubleClicked(QListWidgetItem *item);
 
 private:
     Ui::MainWindow *ui;
     QGraphicsScene *scene;
 
-    // State Variables
+    // State variables
     int totalMemorySize;
     QList<Hole> freeHoles;
     QList<AllocatedBlock> allocatedBlocks;
@@ -71,11 +71,11 @@ private:
     // for the process currently being built in the UI
     Process currentDraftProcess;
 
-    // Core Logic
-    bool allocateProcess(Process p, int algorithmType); // 0: First-Fit, 1: Best-Fit
+    // Core logic
+    bool allocateProcess(Process p, int algorithmType);
     void mergeHoles();
 
-    // UI Updaters
+    // UI updaters
     void updateTables();
     void drawMemoryLayout();
     static QColor getColorForProcess(const QString& processName);

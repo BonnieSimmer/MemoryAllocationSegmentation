@@ -40,8 +40,7 @@ void MainWindow::on_btnSetMemory_clicked() {
     QMessageBox::information(this, "Success", "Memory initialized to " + QString::number(totalMemorySize));
 }
 
-void MainWindow::on_btnAddHole_clicked()
-{
+void MainWindow::on_btnAddHole_clicked() {
     int start = ui->spinHoleStart->value();
     int size = ui->spinHoleSize->value();
     int end = start + size;
@@ -293,7 +292,7 @@ void MainWindow::drawMemoryLayout() {
     }
 }
 
-void MainWindow::on_listCurrentSegments_itemDoubleClicked(const QListWidgetItem *item) {
+void MainWindow::on_listCurrentSegments_itemDoubleClicked(QListWidgetItem *item) {
     int row = ui->listCurrentSegments->row(item);
     currentDraftProcess.segments.removeAt(row);
     delete ui->listCurrentSegments->takeItem(row);
